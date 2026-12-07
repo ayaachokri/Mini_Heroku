@@ -1,0 +1,13 @@
+# secrets: never commit
+secrets/
+*.tfvars
+!*.tfvars.example
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfstate.d/
+crash.log
+# backend
+backend/node_modules/
+backend/deployments/

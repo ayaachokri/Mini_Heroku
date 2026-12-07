@@ -1,0 +1,7 @@
+{
+  "name": "paas-sample-app",
+  "version": "1.0.0",
+  "description": "Tiny Node.js app to test the Mini-PaaS",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" }
+}

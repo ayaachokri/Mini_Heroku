@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini-PaaS · Proxmox + Terraform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">▲</span>
+      <div>
+        <h1>Mini-PaaS</h1>
+        <p>GitHub repo → Proxmox VM → <code>http://&lt;VM-IP&gt;</code></p>
+      </div>
+    </div>
+    <div id="health" class="health">checking server…</div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Deploy an application</h2>
+      <form id="deploy-form">
+        <label for="repo">Public GitHub repository</label>
+        <input id="repo" name="repoUrl" type="url" required
+               placeholder="https://github.com/owner/repo" autocomplete="off">
+        <details>
+          <summary>Advanced</summary>
+          <label for="port">App port inside the VM (empty = auto-detect)</label>
+          <input id="port" name="port" type="number" min="0" max="65535" placeholder="auto">
+        </details>
+        <button id="deploy-btn" type="submit">Deploy</button>
+        <p id="form-msg" class="msg"></p>
+      </form>
+      <p class="hint">Supported: static sites (index.html), Node.js (package.json) and Python (requirements.txt + app.py).
+        A deployment takes about 2–6 minutes.</p>
+    </section>
+
+    <section class="card">
+      <h2>Deployments</h2>
+      <table>
+        <thead>
+          <tr><th>App</th><th>VM</th><th>Status</th><th>URL</th><th></th></tr>
+        </thead>
+        <tbody id="rows"><tr><td colspan="5" class="empty">No deployment yet</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="card" id="log-card" hidden>
+      <div class="log-head">
+        <h2>Logs · <span id="log-title"></span></h2>
+        <button class="ghost" id="log-close" type="button">Close</button>
+      </div>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <footer>Virtualisation et Cloud · Proxmox VE 9 · Terraform (bpg/proxmox) · cloud-init</footer>
+  <script src="app.js"></script>
+</body>
+</html>

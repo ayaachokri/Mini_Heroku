@@ -1,0 +1,12 @@
+{
+  "name": "mini-paas-backend",
+  "version": "1.0.0",
+  "description": "Web interface + API that deploys GitHub repos to Proxmox VMs with Terraform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

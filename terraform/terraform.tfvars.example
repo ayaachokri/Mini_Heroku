@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and adjust. Do NOT put the API token here:
+# set it in PowerShell with  $env:TF_VAR_proxmox_api_token = "terraform@pve!terraform-token=<secret>"
+
+repo_url  = "https://github.com/cloudacademy/static-website-example"
+app_name  = "demo"
+vm_id     = 201
+ip_suffix = 51
+# app_port = 0   # 0 = auto-detect
